@@ -2,398 +2,413 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kayou1062 Creation</title>
-<link rel="icon" type="image/png" href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <title>Kayou1062 Creation</title>
 
-html {
-    scroll-behavior: smooth;
-}
+  <!-- WEBSITE ICON / FAVICON -->
+  <link rel="icon" type="image/png" href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
+  <meta name="theme-color" content="#080808">
 
-body {
-    background: #080808;
-    color: #f5f5f5;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-header {
-    width: 100%;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(8,8,8,0.9);
-    position: fixed;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #222;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    margin-left: 25px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 20px 60px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 8vw, 85px);
-    letter-spacing: 5px;
-    animation: fadeUp 1s ease forwards;
-}
-
-.hero p {
-    color: #999;
-    font-size: 18px;
-    margin-top: 20px;
-    animation: fadeUp 1.3s ease forwards;
-}
-
-.hero .button {
-    margin-top: 35px;
-    animation: fadeUp 1.6s ease forwards;
-}
-
-.button {
-    display: inline-block;
-    padding: 14px 28px;
-    border: 1px solid #555;
-    border-radius: 6px;
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.button:hover {
-    background: white;
-    color: black;
-    transform: translateY(-4px);
-}
-
-section {
-    padding: 100px 8%;
-}
-
-.section-title {
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-.section-subtitle {
-    color: #888;
-    margin-bottom: 40px;
-}
-
-.about {
-    background: #101010;
-    text-align: center;
-}
-
-.about p {
-    max-width: 700px;
-    margin: auto;
-    color: #aaa;
-    line-height: 1.8;
-}
-
-.creations {
-    text-align: center;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.card {
-    background: #111;
-    border: 1px solid #252525;
-    border-radius: 12px;
-    padding: 25px;
-    text-align: left;
-    transition: 0.4s;
-    opacity: 0;
-    transform: translateY(35px);
-}
-
-.card.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #555;
-    background: #171717;
-}
-
-.card img {
-    width: 100%;
-    max-height: 190px;
-    object-fit: contain;
-    margin-bottom: 20px;
-}
-
-.card h3 {
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #999;
-    line-height: 1.6;
-    margin-bottom: 22px;
-}
-
-.status {
-    display: inline-block;
-    font-size: 12px;
-    color: #aaa;
-    border: 1px solid #444;
-    padding: 6px 10px;
-    border-radius: 20px;
-    margin-bottom: 15px;
-}
-
-.future {
-    background: #101010;
-    text-align: center;
-}
-
-.future p {
-    color: #999;
-    line-height: 1.8;
-    max-width: 650px;
-    margin: auto;
-}
-
-footer {
-    padding: 35px 20px;
-    text-align: center;
-    border-top: 1px solid #222;
-    color: #666;
-    font-size: 14px;
-    line-height: 2;
-}
-
-footer a {
-    color: #aaa;
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: white;
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-@media(max-width: 600px) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
     header {
-        padding: 20px;
-        flex-direction: column;
-        gap: 15px;
+      width: 100%;
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8,8,8,0.9);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
     }
 
     nav a {
-        margin: 0 8px;
-        font-size: 14px;
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 85px);
+      letter-spacing: 5px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero p {
+      color: #999;
+      font-size: 18px;
+      margin-top: 20px;
+      animation: fadeUp 1.3s ease forwards;
+    }
+
+    .hero-button {
+      margin-top: 35px;
+      animation: fadeUp 1.6s ease forwards;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: white;
+      color: black;
+      transform: translateY(-4px);
     }
 
     section {
-        padding: 75px 6%;
+      padding: 100px 8%;
     }
-}
-</style>
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: #888;
+      margin-bottom: 40px;
+    }
+
+    .about {
+      background: #101010;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .creations {
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #252525;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: left;
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(35px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #555;
+      background: #171717;
+    }
+
+    .card img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #999;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 12px;
+      color: #aaa;
+      border: 1px solid #444;
+      padding: 6px 10px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .future {
+      background: #101010;
+      text-align: center;
+    }
+
+    .future p {
+      color: #999;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 1px solid #222;
+      color: #666;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    footer a {
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 600px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">KAYOU1062</div>
+  <div class="logo">KAYOU1062</div>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#creations">Creations</a>
-        <a href="#future">Future</a>
-        <a href="https://www.curseforge.com/members/kayou1062/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>
-    </nav>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#creations">Creations</a>
+    <a href="#future">Future</a>
+    <a href="https://www.curseforge.com/members/kayou1062/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>
+  </nav>
 </header>
 
-<div class="hero">
+<main>
+
+  <div class="hero">
     <h1>KAYOU1062 CREATION</h1>
     <p>My projects. My ideas. My creations.</p>
 
     <div class="hero-button">
-        <a class="button" href="#creations">Discover my creations</a>
+      <a class="button" href="#creations">Discover my creations</a>
     </div>
-</div>
+  </div>
 
-<section class="about" id="about">
+  <section class="about" id="about">
     <h2 class="section-title">About me</h2>
     <p class="section-subtitle">Welcome to my creative space.</p>
 
     <p>
-        Welcome to Kayou1062 Creation, a place where I share my projects,
-        experiments and ideas. This website brings together my current
-        creations and the projects coming soon.
+      Welcome to Kayou1062 Creation, a place where I share my projects,
+      experiments and ideas. This website brings together my current
+      creations and the projects coming soon.
     </p>
-</section>
+  </section>
 
-<section class="creations" id="creations">
+  <section class="creations" id="creations">
     <h2 class="section-title">My Creations</h2>
     <p class="section-subtitle">Discover my projects.</p>
 
     <div class="cards">
 
-        <!-- PICKAXETNT -->
-        <div class="card">
-            <img
-                src="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png"
-                alt="PickaxeTNT logo"
-            >
+      <!-- PICKAXETNT -->
+      <div class="card">
+        <img
+          src="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png"
+          alt="PickaxeTNT logo"
+        >
 
-            <span class="status">Available</span>
+        <span class="status">Available</span>
+        <h3>PickaxeTNT</h3>
 
-            <h3>PickaxeTNT</h3>
+        <p>
+          My first Minecraft mod. Discover PickaxeTNT
+          and find all the information on its project page.
+        </p>
 
-            <p>
-                My first Minecraft mod. Discover PickaxeTNT
-                and find all the information on its project page.
-            </p>
+        <a
+          class="button"
+          href="https://github.com/Testmoiest/PickaxeTNT/raw/refs/heads/main/Tnt-Pickaxe-1.0.0.jar"
+          download
+        >
+          Download PickaxeTNT
+        </a>
+      </div>
 
-            <a
-                class="button"
-                href="https://github.com/Testmoiest/PickaxeTNT/raw/refs/heads/main/Tnt-Pickaxe-1.0.0.jar"
-                download
-            >
-                Download PickaxeTNT
-            </a>
-        </div>
+      <!-- NEXT CREATION -->
+      <div class="card">
+        <span class="status">Coming soon</span>
+        <h3>Next Creation</h3>
 
-        <!-- NEXT CREATION -->
-        <div class="card">
-            <span class="status">Coming soon</span>
+        <p>
+          A new project is currently in preparation.
+          More information coming soon.
+        </p>
+      </div>
 
-            <h3>Next Creation</h3>
+      <!-- FUTURE PROJECT -->
+      <div class="card">
+        <span class="status">Coming soon</span>
+        <h3>Future Project</h3>
 
-            <p>
-                A new project is currently in preparation.
-                More information coming soon.
-            </p>
-        </div>
-
-        <!-- FUTURE PROJECT -->
-        <div class="card">
-            <span class="status">Coming soon</span>
-
-            <h3>Future Project</h3>
-
-            <p>
-                More ideas, more experiments and more creations
-                will arrive here.
-            </p>
-        </div>
+        <p>
+          More ideas, more experiments and more creations
+          will arrive here.
+        </p>
+      </div>
 
     </div>
-</section>
+  </section>
 
-<section class="future" id="future">
+  <section class="future" id="future">
     <h2 class="section-title">What's next?</h2>
 
     <p>
-        This is only the beginning. More projects and creations
-        will be added to the website over time.
+      This is only the beginning. More projects and creations
+      will be added to the website over time.
     </p>
 
     <br>
 
     <a
-        class="button"
-        href="https://www.curseforge.com/members/kayou1062/projects"
-        target="_blank"
-        rel="noopener noreferrer"
+      class="button"
+      href="https://www.curseforge.com/members/kayou1062/projects"
+      target="_blank"
+      rel="noopener noreferrer"
     >
-        My CurseForge profile
+      My CurseForge profile
     </a>
-</section>
+  </section>
+
+</main>
 
 <footer>
-    <p>© 2026 Kayou1062 Creation — All rights reserved.</p>
+  <p>© 2026 Kayou1062 Creation — All rights reserved.</p>
 
-    <p>Official website of Kayou1062.</p>
+  <p>Official website of Kayou1062.</p>
 
-    <p>
-        <a href="https://github.com/Testmoiest">
-            Official GitHub
-        </a>
-        |
-        <a href="https://www.curseforge.com/members/kayou1062/projects"
-           target="_blank"
-           rel="noopener noreferrer">
-            Official CurseForge
-        </a>
-    </p>
+  <p>
+    <a href="https://github.com/Testmoiest" target="_blank" rel="noopener noreferrer">
+      Official GitHub
+    </a>
 
-    <p>Unauthorized copying or impersonation is prohibited.</p>
+    |
+
+    <a
+      href="https://www.curseforge.com/members/kayou1062/projects"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Official CurseForge
+    </a>
+  </p>
+
+  <p>Unauthorized copying or impersonation is prohibited.</p>
 </footer>
 
 <script>
-const cards = document.querySelectorAll(".card");
+  const cards = document.querySelectorAll(".card");
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
+      });
+    }, {
+      threshold: 0.15
     });
-}, {
-    threshold: 0.15
-});
 
-cards.forEach(card => observer.observe(card));
+    cards.forEach(card => observer.observe(card));
+  } else {
+    cards.forEach(card => card.classList.add("visible"));
+  }
 </script>
 
 </body>
