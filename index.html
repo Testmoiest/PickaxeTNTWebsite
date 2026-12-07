@@ -1,15 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Kayou1062 Creation</title>
 
-  <!-- WEBSITE ICON / FAVICON -->
-  <link rel="icon" type="image/png" href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
-  <link rel="icon" type="image/png" sizes="256x256" href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
+  <link rel="icon" type="image/png"
+    href="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png">
+
   <meta name="theme-color" content="#080808">
 
   <style>
@@ -30,9 +30,10 @@
       overflow-x: hidden;
     }
 
+    /* HEADER */
     header {
       width: 100%;
-      padding: 25px 8%;
+      padding: 18px 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -45,10 +46,37 @@
       border-bottom: 1px solid #222;
     }
 
+    /* PROFILE + NAME */
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 20px;
       font-weight: bold;
       letter-spacing: 2px;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #444;
+      transition: 0.3s;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+      border-color: white;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
     }
 
     nav a {
@@ -62,6 +90,35 @@
       color: white;
     }
 
+    /* LANGUAGE BUTTONS */
+    .language-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .language-switch button {
+      background: transparent;
+      color: #888;
+      border: 1px solid #444;
+      border-radius: 5px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .language-switch button:hover {
+      color: white;
+      border-color: white;
+    }
+
+    .language-switch button.active {
+      background: white;
+      color: black;
+      border-color: white;
+    }
+
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -90,6 +147,7 @@
       animation: fadeUp 1.6s ease forwards;
     }
 
+    /* BUTTONS */
     .button {
       display: inline-block;
       padding: 14px 28px;
@@ -120,6 +178,7 @@
       margin-bottom: 40px;
     }
 
+    /* ABOUT */
     .about {
       background: #101010;
       text-align: center;
@@ -132,27 +191,37 @@
       line-height: 1.8;
     }
 
+    /* CREATIONS */
     .creations {
       text-align: center;
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 320px)
+      );
+      justify-content: center;
+      align-items: stretch;
       gap: 25px;
-      max-width: 1000px;
+      max-width: 1100px;
       margin: auto;
     }
 
+    /* PROJECT CARDS */
     .card {
       background: #111;
       border: 1px solid #252525;
       border-radius: 12px;
-      padding: 25px;
-      text-align: left;
+      padding: 22px;
+      text-align: center;
       transition: 0.4s;
       opacity: 0;
       transform: translateY(35px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .card.visible {
@@ -166,22 +235,35 @@
       background: #171717;
     }
 
+    /* PROJECT IMAGES */
     .card img {
       width: 100%;
-      max-height: 190px;
+      height: 190px;
       object-fit: contain;
-      margin-bottom: 20px;
+      display: block;
+      margin: -5px auto 12px;
+    }
+
+    .card-pickaxe img {
+      transform: scale(1.55);
+    }
+
+    .card-range img {
+      transform: scale(1.12);
     }
 
     .card h3 {
       font-size: 22px;
       margin-bottom: 12px;
+      text-align: center;
     }
 
     .card p {
       color: #999;
       line-height: 1.6;
       margin-bottom: 22px;
+      text-align: center;
+      flex-grow: 1;
     }
 
     .status {
@@ -194,6 +276,12 @@
       margin-bottom: 15px;
     }
 
+    .card .button {
+      margin: 0 auto;
+      align-self: center;
+    }
+
+    /* FUTURE */
     .future {
       background: #101010;
       text-align: center;
@@ -206,6 +294,7 @@
       margin: auto;
     }
 
+    /* FOOTER */
     footer {
       padding: 35px 20px;
       text-align: center;
@@ -224,22 +313,34 @@
       color: white;
     }
 
+    /* ANIMATIONS */
     @keyframes fadeUp {
       from {
         opacity: 0;
         transform: translateY(30px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
+    /* MOBILE */
     @media(max-width: 600px) {
       header {
-        padding: 20px;
+        padding: 15px 20px;
         flex-direction: column;
         gap: 15px;
+      }
+
+      .header-right {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 18px;
       }
 
       nav a {
@@ -250,104 +351,207 @@
       section {
         padding: 75px 6%;
       }
+
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
   </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <div class="logo">KAYOU1062</div>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#creations">Creations</a>
-    <a href="#future">Future</a>
-    <a href="https://www.curseforge.com/members/kayou1062/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>
-  </nav>
+  <a
+    class="logo"
+    href="https://www.tiktok.com/@kayou1062"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Visit Kayou1062 on TikTok"
+  >
+    <img
+      src="https://image.noelshack.com/fichiers/2026/50/1/1796648596-badge-kawaii-bleu-brillant-et-feuille-verte.jpg"
+      alt="Kayou1062 profile"
+    >
+
+    <span>KAYOU1062</span>
+  </a>
+
+  <div class="header-right">
+
+    <nav>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#creations" data-i18n="navCreations">Creations</a>
+      <a href="#future" data-i18n="navFuture">Future</a>
+
+      <a
+        href="https://www.curseforge.com/members/kayou1062/projects"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CurseForge
+      </a>
+    </nav>
+
+    <div class="language-switch">
+      <button id="enButton" class="active" type="button" onclick="setLanguage('en')">
+        EN
+      </button>
+
+      <button id="frButton" type="button" onclick="setLanguage('fr')">
+        FR
+      </button>
+    </div>
+
+  </div>
+
 </header>
 
 <main>
 
+  <!-- HERO -->
   <div class="hero">
+
     <h1>KAYOU1062 CREATION</h1>
-    <p>My projects. My ideas. My creations.</p>
+
+    <p data-i18n="heroText">
+      My projects. My ideas. My creations.
+    </p>
 
     <div class="hero-button">
-      <a class="button" href="#creations">Discover my creations</a>
+      <a class="button" href="#creations" data-i18n="heroButton">
+        Discover my creations
+      </a>
     </div>
+
   </div>
 
+  <!-- ABOUT -->
   <section class="about" id="about">
-    <h2 class="section-title">About me</h2>
-    <p class="section-subtitle">Welcome to my creative space.</p>
 
-    <p>
+    <h2 class="section-title" data-i18n="aboutTitle">About me</h2>
+
+    <p class="section-subtitle" data-i18n="aboutSubtitle">
+      Welcome to my creative space.
+    </p>
+
+    <p data-i18n="aboutText">
       Welcome to Kayou1062 Creation, a place where I share my projects,
       experiments and ideas. This website brings together my current
       creations and the projects coming soon.
     </p>
+
   </section>
 
+  <!-- CREATIONS -->
   <section class="creations" id="creations">
-    <h2 class="section-title">My Creations</h2>
-    <p class="section-subtitle">Discover my projects.</p>
+
+    <h2 class="section-title" data-i18n="creationsTitle">
+      My Creations
+    </h2>
+
+    <p class="section-subtitle" data-i18n="creationsSubtitle">
+      Discover my projects.
+    </p>
 
     <div class="cards">
 
       <!-- PICKAXETNT -->
-      <div class="card">
+      <div class="card card-pickaxe">
+
         <img
           src="https://image.noelshack.com/fichiers/2026/49/7/1796577582-logo-pixelis-tnt-pickaxe.png"
           alt="PickaxeTNT logo"
         >
 
-        <span class="status">Available</span>
+        <span class="status" data-i18n="available">Available</span>
+
         <h3>PickaxeTNT</h3>
 
-        <p>
-          My first Minecraft mod. Discover PickaxeTNT
-          and find all the information on its project page.
+        <p data-i18n="pickaxeDescription">
+          Minecraft mod that adds a TNT pickaxe, you mine a block and boom it explodes, and to craft it is simple 4 TNT and a diamond pickaxe.
         </p>
 
         <a
           class="button"
           href="https://github.com/Testmoiest/PickaxeTNT/raw/refs/heads/main/Tnt-Pickaxe-1.0.0.jar"
           download
+          data-i18n="download"
         >
-          Download PickaxeTNT
+          Download
         </a>
+
+      </div>
+
+      <!-- RANGE ENCHANTEMENTS -->
+      <div class="card card-range">
+
+        <img
+          src="https://image.noelshack.com/fichiers/2026/50/1/1796647689-logo-minecraft-range-enchantement-en-3d.jpg"
+          alt="RangeEnchantements logo"
+        >
+
+        <span class="status" data-i18n="available">Available</span>
+
+        <h3>RangeEnchantements</h3>
+
+        <p data-i18n="rangeDescription">
+          Minecraft mod that adds a new Range enchantment with Range I, Range II and Range III.
+        </p>
+
+        <a
+          class="button"
+          href="https://github.com/Testmoiest/RangeEnchantements/raw/refs/heads/main/RangeEnchantement.jar"
+          download
+          data-i18n="download"
+        >
+          Download
+        </a>
+
       </div>
 
       <!-- NEXT CREATION -->
       <div class="card">
-        <span class="status">Coming soon</span>
-        <h3>Next Creation</h3>
 
-        <p>
+        <span class="status" data-i18n="comingSoon">Coming soon</span>
+
+        <h3 data-i18n="nextCreation">Next Creation</h3>
+
+        <p data-i18n="nextDescription">
           A new project is currently in preparation.
           More information coming soon.
         </p>
+
       </div>
 
       <!-- FUTURE PROJECT -->
       <div class="card">
-        <span class="status">Coming soon</span>
-        <h3>Future Project</h3>
 
-        <p>
+        <span class="status" data-i18n="comingSoon">Coming soon</span>
+
+        <h3 data-i18n="futureProject">Future Project</h3>
+
+        <p data-i18n="futureDescription">
           More ideas, more experiments and more creations
           will arrive here.
         </p>
+
       </div>
 
     </div>
+
   </section>
 
+  <!-- FUTURE -->
   <section class="future" id="future">
-    <h2 class="section-title">What's next?</h2>
 
-    <p>
+    <h2 class="section-title" data-i18n="futureTitle">
+      What's next?
+    </h2>
+
+    <p data-i18n="futureText">
       This is only the beginning. More projects and creations
       will be added to the website over time.
     </p>
@@ -359,20 +563,34 @@
       href="https://www.curseforge.com/members/kayou1062/projects"
       target="_blank"
       rel="noopener noreferrer"
+      data-i18n="curseforgeButton"
     >
       My CurseForge profile
     </a>
+
   </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer>
-  <p>© 2026 Kayou1062 Creation — All rights reserved.</p>
 
-  <p>Official website of Kayou1062.</p>
+  <p data-i18n="copyright">
+    © 2026 Kayou1062 Creation — All rights reserved.
+  </p>
+
+  <p data-i18n="officialWebsite">
+    Official website of Kayou1062.
+  </p>
 
   <p>
-    <a href="https://github.com/Testmoiest" target="_blank" rel="noopener noreferrer">
+
+    <a
+      href="https://github.com/Testmoiest"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-i18n="github"
+    >
       Official GitHub
     </a>
 
@@ -382,32 +600,160 @@
       href="https://www.curseforge.com/members/kayou1062/projects"
       target="_blank"
       rel="noopener noreferrer"
+      data-i18n="officialCurseforge"
     >
       Official CurseForge
     </a>
+
   </p>
 
-  <p>Unauthorized copying or impersonation is prohibited.</p>
+  <p data-i18n="copyrightWarning">
+    Unauthorized copying or impersonation is prohibited.
+  </p>
+
 </footer>
 
+<!-- LANGUAGE SYSTEM -->
+<script>
+  const translations = {
+    en: {
+      navAbout: "About",
+      navCreations: "Creations",
+      navFuture: "Future",
+
+      heroText: "My projects. My ideas. My creations.",
+      heroButton: "Discover my creations",
+
+      aboutTitle: "About me",
+      aboutSubtitle: "Welcome to my creative space.",
+      aboutText: "Welcome to Kayou1062 Creation, a place where I share my projects, experiments and ideas. This website brings together my current creations and the projects coming soon.",
+
+      creationsTitle: "My Creations",
+      creationsSubtitle: "Discover my projects.",
+
+      available: "Available",
+      download: "Download",
+
+      pickaxeDescription: "Minecraft mod that adds a TNT pickaxe, you mine a block and boom it explodes, and to craft it is simple 4 TNT and a diamond pickaxe.",
+
+      rangeDescription: "Minecraft mod that adds a new Range enchantment with Range I, Range II and Range III.",
+
+      comingSoon: "Coming soon",
+      nextCreation: "Next Creation",
+      nextDescription: "A new project is currently in preparation. More information coming soon.",
+
+      futureProject: "Future Project",
+      futureDescription: "More ideas, more experiments and more creations will arrive here.",
+
+      futureTitle: "What's next?",
+      futureText: "This is only the beginning. More projects and creations will be added to the website over time.",
+      curseforgeButton: "My CurseForge profile",
+
+      copyright: "© 2026 Kayou1062 Creation — All rights reserved.",
+      officialWebsite: "Official website of Kayou1062.",
+      github: "Official GitHub",
+      officialCurseforge: "Official CurseForge",
+      copyrightWarning: "Unauthorized copying or impersonation is prohibited."
+    },
+
+    fr: {
+      navAbout: "À propos",
+      navCreations: "Créations",
+      navFuture: "Futur",
+
+      heroText: "Mes projets. Mes idées. Mes créations.",
+      heroButton: "Découvrir mes créations",
+
+      aboutTitle: "À propos de moi",
+      aboutSubtitle: "Bienvenue dans mon espace créatif.",
+      aboutText: "Bienvenue sur Kayou1062 Creation, un endroit où je partage mes projets, mes expériences et mes idées. Ce site rassemble mes créations actuelles ainsi que les projets à venir.",
+
+      creationsTitle: "Mes créations",
+      creationsSubtitle: "Découvre mes projets.",
+
+      available: "Disponible",
+      download: "Télécharger",
+
+      pickaxeDescription: "Mod Minecraft qui ajoute une pioche TNT. Mine un bloc et BOOM, il explose ! Pour la fabriquer, il suffit de 4 TNT et d'une pioche en diamant.",
+
+      rangeDescription: "Mod Minecraft qui ajoute un nouvel enchantement Range avec Range I, Range II et Range III.",
+
+      comingSoon: "Bientôt disponible",
+      nextCreation: "Prochaine création",
+      nextDescription: "Un nouveau projet est actuellement en préparation. Plus d'informations bientôt.",
+
+      futureProject: "Projet futur",
+      futureDescription: "Plus d'idées, plus d'expériences et plus de créations arriveront ici.",
+
+      futureTitle: "Et ensuite ?",
+      futureText: "Ce n'est que le début. D'autres projets et créations seront ajoutés au site au fil du temps.",
+      curseforgeButton: "Mon profil CurseForge",
+
+      copyright: "© 2026 Kayou1062 Creation — Tous droits réservés.",
+      officialWebsite: "Site officiel de Kayou1062.",
+      github: "GitHub officiel",
+      officialCurseforge: "CurseForge officiel",
+      copyrightWarning: "La copie ou l'usurpation non autorisée est interdite."
+    }
+  };
+
+  function setLanguage(language) {
+    const selected = translations[language];
+
+    if (!selected) return;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+
+      if (selected[key]) {
+        element.textContent = selected[key];
+      }
+    });
+
+    document.getElementById("enButton").classList.toggle(
+      "active",
+      language === "en"
+    );
+
+    document.getElementById("frButton").classList.toggle(
+      "active",
+      language === "fr"
+    );
+  }
+
+  // English is the default language
+  setLanguage("en");
+</script>
+
+<!-- CARD ANIMATIONS -->
 <script>
   const cards = document.querySelectorAll(".card");
 
   if ("IntersectionObserver" in window) {
+
     const observer = new IntersectionObserver((entries) => {
+
       entries.forEach(entry => {
+
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
           observer.unobserve(entry.target);
         }
+
       });
+
     }, {
       threshold: 0.15
     });
 
     cards.forEach(card => observer.observe(card));
+
   } else {
+
     cards.forEach(card => card.classList.add("visible"));
+
   }
 </script>
 
